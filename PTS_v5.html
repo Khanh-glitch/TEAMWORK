@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Nhóm PTS — Phân công & Kế hoạch</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1117;--sf:#181C27;--sf2:#1E2436;--bd:#252D45;--bd2:#3A4460;
+  --tx:#E8ECF4;--tx2:#8B94AD;--tx3:#5A6280;
+  --ag:#4D9FFF;--ag0:rgba(77,159,255,.1);--agb:rgba(77,159,255,.28);
+  --cl:#FF8C42;--cl0:rgba(255,140,66,.1);--clb:rgba(255,140,66,.28);
+  --bt:#B57BFF;--bt0:rgba(181,123,255,.1);
+  --wn:#FF5252;--wn0:rgba(255,82,82,.1);
+  --gn:#52D68A;--gn0:rgba(82,214,138,.09);
+  --yw:#FFD166;--yw0:rgba(255,209,102,.09);
+  --r:10px;--ff:'IBM Plex Sans',sans-serif;--fm:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--ff);background:var(--bg);color:var(--tx);font-size:14px;}
+.hd{background:var(--sf);border-bottom:1px solid var(--bd);padding:18px 32px 0;position:sticky;top:0;z-index:100;}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.hd-title{font-size:17px;font-weight:700;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.chip{font-family:var(--fm);font-size:10.5px;padding:3px 9px;border-radius:4px;background:var(--sf2);border:1px solid var(--bd);color:var(--tx2);}
+.chip.w{background:var(--wn0);border-color:rgba(255,82,82,.35);color:var(--wn);}
+.chip.g{background:var(--gn0);border-color:rgba(82,214,138,.3);color:var(--gn);}
+.nav{display:flex;gap:2px;}
+.nb{padding:10px 16px;border:none;background:none;cursor:pointer;font-family:var(--ff);font-size:13px;font-weight:500;color:var(--tx3);border-bottom:2px solid transparent;transition:color .15s;white-space:nowrap;}
+.nb:hover{color:var(--tx2);}
+.nb.on{color:var(--tx);border-bottom-color:var(--ag);}
+.main{padding:28px 32px;max-width:1380px;margin:0 auto;}
+.tab{display:none;}.tab.on{display:block;}
+.st{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.st::after{content:'';flex:1;height:1px;background:var(--bd);}
+.info{padding:12px 16px;border-radius:var(--r);font-size:13px;line-height:1.6;margin-bottom:20px;}
+.info.wn{background:var(--wn0);color:var(--wn);border:1px solid rgba(255,82,82,.25);}
+.info.gn{background:var(--gn0);color:#7ee8aa;border:1px solid rgba(82,214,138,.25);}
+.info.yw{background:var(--yw0);color:var(--yw);border:1px solid rgba(255,209,102,.25);}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-family:var(--fm);font-size:10.5px;font-weight:500;}
+.tag.u{background:var(--wn0);color:var(--wn);border:1px solid rgba(255,82,82,.3);}
+.tag.n{background:var(--ag0);color:var(--ag);border:1px solid var(--agb);}
+.tag.g{background:var(--gn0);color:var(--gn);border:1px solid rgba(82,214,138,.3);}
+.tag.y{background:var(--yw0);color:var(--yw);border:1px solid rgba(255,209,102,.3);}
+.tag.e{background:var(--bt0);color:var(--bt);border:1px solid rgba(181,123,255,.3);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{background:var(--sf2);color:var(--tx3);font-size:10.5px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;padding:9px 14px;text-align:left;border-bottom:1px solid var(--bd);}
+.tbl td{padding:11px 14px;font-size:12.5px;border-bottom:1px solid var(--bd);vertical-align:top;color:var(--tx2);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,.015);}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.pc{border-radius:var(--r);padding:22px;border:1px solid;background:var(--sf);}
+.pc.ag{border-color:var(--agb);background:linear-gradient(135deg,var(--sf) 0%,rgba(77,159,255,.03) 100%);}
+.pc.cl{border-color:var(--clb);background:linear-gradient(135deg,var(--sf) 0%,rgba(255,140,66,.03) 100%);}
+.pc-tag{font-family:var(--fm);font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.ag .pc-tag{color:var(--ag);}.cl .pc-tag{color:var(--cl);}
+.pc-title{font-size:15px;font-weight:700;margin-bottom:12px;}
+.pc-row{font-size:12.5px;color:var(--tx2);margin:5px 0;display:flex;gap:8px;}
+.pc-row strong{color:var(--tx);font-weight:500;min-width:110px;flex-shrink:0;}
+.nb2{margin-top:12px;padding:9px 12px;border-radius:6px;font-size:12px;font-weight:500;}
+.ag .nb2{background:var(--ag0);color:var(--ag);border:1px solid var(--agb);}
+.cl .nb2{background:var(--yw0);color:var(--yw);border:1px solid rgba(255,209,102,.22);}
+.session-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+.sess{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;border-top:3px solid;}
+.sess.s1{border-top-color:#6B48FF;}.sess.s2{border-top-color:var(--ag);}
+.sess.s3{border-top-color:var(--gn);}.sess.s4{border-top-color:var(--bt);}
+.sess-num{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:1px;margin-bottom:5px;}
+.sess-date{font-size:14px;font-weight:700;margin-bottom:6px;}
+.sess-title{font-size:12px;color:var(--tx2);margin-bottom:10px;line-height:1.4;}
+.sess-items{font-size:11.5px;color:var(--tx3);line-height:1.6;}
+.sess-items li{list-style:none;padding:1px 0;}
+.sess-items li::before{content:'→ ';}
+.sess-items li.c{color:var(--cl);}.sess-items li.a{color:var(--ag);}.sess-items li.b{color:var(--tx2);}
+.org-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+.org-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;}
+.org-role{font-family:var(--fm);font-size:9.5px;color:var(--ag);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.org-name{font-size:14px;font-weight:700;color:var(--ag);margin-bottom:4px;}
+.org-name.cl{color:var(--cl);}.org-name.bt{color:var(--bt);}
+.org-desc{font-size:11.5px;color:var(--tx2);line-height:1.5;}
+.org-owns{margin-top:9px;font-size:11px;color:var(--tx3);line-height:1.5;}
+.org-owns li{list-style:none;padding:1.5px 0;}
+.org-owns li::before{content:'✦ ';color:var(--ag);}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.mc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.mc.ag{border-top:3px solid var(--ag);}.mc.cl{border-top:3px solid var(--cl);}.mc.bt{border-top:3px solid var(--bt);}
+.mh{padding:16px 20px 12px;border-bottom:1px solid var(--bd);}
+.mh-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.mn2{font-size:15px;font-weight:700;}
+.ag .mn2{color:var(--ag);}.cl .mn2{color:var(--cl);}.bt .mn2{color:var(--bt);}
+.mr{font-size:11.5px;color:var(--tx3);margin-top:2px;font-family:var(--fm);}
+.pb{display:flex;height:4px;border-radius:3px;overflow:hidden;gap:2px;margin-top:10px;}
+.pba{background:var(--ag);border-radius:3px;}.pbc{background:var(--cl);border-radius:3px;}
+.pl{display:flex;justify-content:space-between;margin-top:4px;}
+.pll{font-family:var(--fm);font-size:10px;}
+.mb2{padding:16px 20px;}
+.tagline{font-size:12.5px;color:var(--tx2);line-height:1.6;margin-bottom:13px;padding-bottom:13px;border-bottom:1px solid var(--bd);font-style:italic;}
+.dt{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;margin-top:12px;}
+.tl{list-style:none;}
+.tl li{font-size:12.5px;color:var(--tx2);padding:5px 0;display:flex;gap:8px;align-items:flex-start;line-height:1.5;border-bottom:1px solid rgba(255,255,255,.04);}
+.tl li:last-child{border-bottom:none;}
+.tl li::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.tl li.o::before{background:var(--ag);}.tl li.d::before{background:var(--gn);}
+.tl li.f::before{background:var(--yw);}.tl li.s::before{background:var(--tx3);}
+.tl li span.lbl{min-width:155px;font-size:11px;font-weight:600;color:var(--tx);flex-shrink:0;padding-right:6px;}
+.mn3{margin-top:12px;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.5;color:var(--yw);background:var(--yw0);border:1px solid rgba(255,209,102,.18);}
+.wr{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:10px;overflow:hidden;}
+.wr.ug{border-left:3px solid var(--wn);}.wr.cl2{border-left:3px solid var(--ag);}.wr.fr{border-left:3px solid var(--gn);}
+.wrh{display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;}
+.wrh:hover{background:rgba(255,255,255,.02);}
+.wl{font-family:var(--fm);font-size:11.5px;color:var(--tx3);min-width:130px;}
+.wp{font-size:13px;font-weight:600;flex:1;}
+.wa{font-size:12px;color:var(--tx3);transition:transform .2s;}
+.wa.on{transform:rotate(90deg);}
+.wb{display:none;padding:0 20px 20px;}
+.wb.on{display:block;}
+.wg{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:12px;}
+.pc2{}.pcn{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid var(--bd);}
+.ag .pcn{color:var(--ag);}.cl .pcn{color:var(--cl);}.bt .pcn{color:var(--bt);}
+.pti{font-size:11px;color:var(--tx2);padding:3px 0;line-height:1.4;display:flex;gap:5px;align-items:flex-start;}
+.pti::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--tx3);flex-shrink:0;margin-top:5px;}
+.pti.o::before{background:var(--ag);}.pti.d::before{background:var(--gn);}.pti.f::before{background:var(--yw);}
+.sdl{background:var(--yw0);border:1px solid rgba(255,209,102,.18);border-radius:6px;padding:9px 13px;margin-bottom:8px;}
+.sdl .lb{font-family:var(--fm);font-size:9.5px;color:var(--yw);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.hdl{background:rgba(82,214,138,.06);border:1px solid rgba(82,214,138,.22);border-radius:6px;padding:9px 13px;}
+.hdl .lb{font-family:var(--fm);font-size:9.5px;color:var(--gn);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.dlg{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:4px;margin-bottom:10px;display:inline-block;}
+.dlg.ag{background:var(--ag0);color:var(--ag);}.dlg.cl{background:var(--cl0);color:var(--cl);}.dlg.fo{background:var(--bt0);color:var(--bt);}
+.sdv{font-family:var(--fm);font-size:11px;color:var(--yw);}
+.hdv{font-family:var(--fm);font-size:11px;color:var(--gn);font-weight:600;}
+.hdv.u{color:var(--wn);}
+.st2{font-size:11px;}.st2.td{color:var(--tx3);}.st2.df{color:var(--yw);}.st2.dn{color:var(--gn);}
+.wgp{font-size:10.5px;padding:2px 7px;border-radius:3px;font-weight:600;}
+.wgp.a{background:var(--ag0);color:var(--ag);}.wgp.c{background:var(--cl0);color:var(--cl);}.wgp.f{background:var(--bt0);color:var(--bt);}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.pc3{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:20px;}
+.pc3 h3{font-size:13px;font-weight:700;color:var(--ag);margin-bottom:14px;}
+.stp{display:flex;gap:11px;margin-bottom:11px;align-items:flex-start;}
+.sn{width:22px;height:22px;border-radius:50%;background:var(--ag0);border:1px solid var(--agb);color:var(--ag);font-family:var(--fm);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sc{font-size:12.5px;line-height:1.6;color:var(--tx2);}
+.sc strong{color:var(--tx);font-weight:600;}
+.dls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:22px;}
+.dp{background:var(--sf);padding:16px;}
+.dp-lb{font-family:var(--fm);font-size:9.5px;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.dp-t{font-size:13px;font-weight:700;margin-bottom:7px;}
+.dp.d7 .dp-t{color:var(--yw);}.dp.d3 .dp-t{color:var(--ag);}.dp.d0 .dp-t{color:var(--gn);}
+.dp-d{font-size:12px;color:var(--tx2);line-height:1.5;}
+.dec td:first-child{color:var(--tx);font-weight:500;}
+@media(max-width:900px){
+  .pc-grid,.mg,.pg,.org-grid,.session-grid{grid-template-columns:1fr;}
+  .wg{grid-template-columns:repeat(2,1fr);}
+  .dls{grid-template-columns:1fr;}
+  .main{padding:16px;}
+  .nav{overflow-x:auto;}
+}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="hd-top">
+    <div>
+      <div class="hd-title">Nhóm PTS — Phân công & Kế hoạch</div>
+      <div class="chips">
+        <span class="chip">Quản trị Dự án Sự kiện · HKD 2026</span>
+        <span class="chip">Thứ Sáu 12g45 · N2-204</span>
+        <span class="chip w">24/4 có lớp học</span>
+        <span class="chip g">Nộp báo cáo trước 20/6 · Phản biện GV sau đó</span>
+      </div>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nb on" onclick="T('ov')">Tổng quan</button>
+    <button class="nb" onclick="T('org')">Cơ cấu Agency</button>
+    <button class="nb" onclick="T('mb')">Phân công chi tiết</button>
+    <button class="nb" onclick="T('tl')">Kế hoạch tuần</button>
+    <button class="nb" onclick="T('dl')">Checklist nộp</button>
+    <button class="nb" onclick="T('pr')">Cách làm việc</button>
+  </nav>
+</div>
+
+<div class="main">
+
+<!-- TỔNG QUAN -->
+<div class="tab on" id="tab-ov">
+  <div class="info yw"><strong>Phạm vi dự án môn học:</strong> Toàn bộ nhiệm vụ nằm trong giai đoạn <strong>lập kế hoạch</strong>. Sản phẩm cuối kỳ là bộ hồ sơ quản trị dự án, không phải thực thi sự kiện. Mọi tài liệu phải liên kết thành một khối: Charter → Scope → WBS/OBS → RACI → Gantt → Budget → Procurement → Risk → Ops Plan.</div>
+  <div class="pc-grid">
+    <div class="pc ag">
+      <div class="pc-tag">🔵 Vai Agency · PTS Events</div>
+      <div class="pc-title">Lễ Kỉ Niệm 15 Năm VINAMA</div>
+      <div class="pc-row"><strong>Khách hàng</strong> Công ty CP Truyền thông VINAMA</div>
+      <div class="pc-row"><strong>Ngân sách</strong> 500.000.000 VNĐ</div>
+      <div class="pc-row"><strong>Quy mô</strong> ~300 khách · indoor · trang trọng</div>
+      <div class="pc-row"><strong>Ngày sự kiện</strong> 25/4/2026 — mốc lập kế hoạch</div>
+      <div class="pc-row"><strong>Project Director</strong> Thanh Sương</div>
+      <div class="nb2">Sản phẩm: Bộ hồ sơ quản trị 11 mục theo 4 buổi thực hành</div>
+    </div>
+    <div class="pc cl">
+      <div class="pc-tag">🟠 Vai Client · PTS (nhóm trưởng đại diện)</div>
+      <div class="pc-title">Charity Music Night</div>
+      <div class="pc-row"><strong>Loại</strong> Đêm nhạc gây quỹ hỗ trợ nạn nhân TNGT</div>
+      <div class="pc-row"><strong>Format</strong> Acoustic · storytelling · QR donate real-time</div>
+      <div class="pc-row"><strong>Quy mô</strong> 300–400 khán giả · indoor · seated</div>
+      <div class="pc-row"><strong>Thời điểm</strong> Tháng 11 · gần 16/11</div>
+      <div class="pc-row"><strong>Client PM</strong> Nhóm trưởng (+ Minh Phương nội dung)</div>
+      <div class="nb2">Sản phẩm: Client Brief + Rubric + Phiếu nhận xét 4 buổi + Đánh giá cuối kỳ</div>
+    </div>
+  </div>
+
+  <div class="st">4 buổi thực hành — chuỗi bắt buộc theo đúng thứ tự</div>
+  <div class="info wn" style="margin-bottom:16px"><strong>Nguyên tắc chuỗi:</strong> Mỗi buổi là bước tiếp nối của buổi trước. Không thể làm Charter trước khi khai thác nhu cầu (Buổi 1). Không thể làm WBS trước khi khóa scope (Buổi 2). Task phải đi đúng thứ tự này — không "làm trước để tiết kiệm thời gian".</div>
+  <div class="session-grid">
+    <div class="sess s1">
+      <div class="sess-num">BUỔI 1 · 3/4 · Thứ Sáu</div>
+      <div class="sess-date">Khởi động & Khai thác nhu cầu</div>
+      <div class="sess-title">Agency phỏng vấn khai thác nhu cầu. Client trình brief sơ bộ.</div>
+      <ul class="sess-items">
+        <li class="a">Agency: phỏng vấn, đặt câu hỏi theo domain, ghi nhận giả định</li>
+        <li class="c">Client: trình brief — loại sự kiện, mục tiêu, ngân sách, must/nice/must-not</li>
+        <li class="b">Nộp: Client Brief v1 · Biên bản · Action list</li>
+      </ul>
+    </div>
+    <div class="sess s2">
+      <div class="sess-num">BUỔI 2 · 17/4 · Thứ Sáu</div>
+      <div class="sess-date">Khóa Hiến chương & Phạm vi</div>
+      <div class="sess-title">Agency trình Charter + Scope. Client phản hồi, xác nhận.</div>
+      <ul class="sess-items">
+        <li class="a">Agency: Charter, Scope Statement, success criteria, change control sơ bộ</li>
+        <li class="c">Client: xác nhận mục tiêu, ưu tiên, giới hạn, deliverables</li>
+        <li class="b">Nộp: Charter v1 · Scope v1 · Danh mục deliverables</li>
+      </ul>
+    </div>
+    <div class="sess s3">
+      <div class="sess-num">BUỔI 3 · 15/5 · Thứ Sáu</div>
+      <div class="sess-date">Lập kế hoạch chi tiết</div>
+      <div class="sess-title">Agency trình bộ kế hoạch. Client phản biện tính khả thi.</div>
+      <ul class="sess-items">
+        <li class="a">Agency: WBS · OBS · RACI · Gantt · Budget · Procurement · Risk Register</li>
+        <li class="c">Client: phản biện tiến độ, chi phí, vendor, an toàn, trải nghiệm</li>
+        <li class="b">Nộp: Bộ kế hoạch chi tiết · Phiếu nhận xét giữa kỳ</li>
+      </ul>
+    </div>
+    <div class="sess s4">
+      <div class="sess-num">BUỔI 4 · 22/5 · Thứ Sáu</div>
+      <div class="sess-date">Rà soát vận hành & Thay đổi</div>
+      <div class="sess-title">Agency trình kế hoạch ops. Client đưa tình huống giả định.</div>
+      <ul class="sess-items">
+        <li class="a">Agency: run sheet rút gọn · readiness checklist · contingency · change control · closure</li>
+        <li class="c">Client: tình huống thay đổi giả định, phản biện cách xử lý</li>
+        <li class="b">Nộp: Ops Pack · Change Log mẫu · Risk Response cập nhật</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="st">Lịch tổng hợp</div>
+  <table class="tbl"><thead><tr><th>Ngày</th><th>Loại</th><th>Nội dung</th><th>Chuẩn bị</th><th>Tài liệu nộp</th></tr></thead>
+  <tbody id="sched-body"></tbody></table>
+</div>
+
+<!-- CƠ CẤU AGENCY -->
+<div class="tab" id="tab-org">
+  <div class="info yw"><strong>7 cấp lãnh đạo bộ phận — PTS Events:</strong> Mỗi người có domain chuyên môn riêng, chủ động trong domain đó và chịu trách nhiệm output. Mọi tài liệu phải liên kết thành một bộ hồ sơ thống nhất. Sản phẩm cá nhân không tách rời bộ tổng — nếu thay đổi một tài liệu, phải cập nhật các tài liệu liên quan.</div>
+  <div class="st">Cơ cấu tổ chức Agency PTS Events</div>
+  <div class="org-grid" id="org-grid"></div>
+  <div class="st" style="margin-top:8px">Ma trận phụ trách tài liệu</div>
+  <table class="tbl">
+    <thead><tr><th>Tài liệu / Deliverable</th><th>Owner</th><th>Contributor</th><th>Buổi nộp</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--tx);font-weight:500">Bộ câu hỏi khai thác nhu cầu VINAMA</td><td><span class="tag n">Sương</span> tổng hợp</td><td>Tất cả 7 người soạn theo domain</td><td><span class="tag u">Buổi 1</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Biên bản meeting + Action list</td><td><span class="tag n">Trần Thư</span></td><td>Sương chốt nội dung</td><td><span class="tag u">Buổi 1</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Project Charter (8 mục)</td><td><span class="tag n">Sương</span></td><td>Tuyết Anh (concept section) · Thảo Uyên (deliverables) · Minh Phương (constraints/risks)</td><td><span class="tag n">Buổi 2</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Scope Statement + Deliverables list</td><td><span class="tag n">Thảo Uyên</span></td><td>Sương duyệt · Tuyết Anh (creative scope) · Trần Thư (program scope)</td><td><span class="tag n">Buổi 2</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">WBS mã hóa (≥25 WP)</td><td><span class="tag n">Thảo Uyên</span></td><td>Tất cả nộp work packages domain mình</td><td><span class="tag g">Buổi 3</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">OBS (Organizational Breakdown Structure)</td><td><span class="tag n">Thảo Uyên</span></td><td>Sương xác nhận cơ cấu</td><td><span class="tag g">Buổi 3</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">RACI Matrix</td><td><span class="tag n">Trần Thư</span></td><td>Thảo Uyên (WBS input) · Sương duyệt</td><td><span class="tag g">Buổi 3</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Gantt Chart / Tiến độ</td><td><span class="tag n">Thảo Uyên</span></td><td>Trần Thư (program milestones) · Ming Lam (vendor milestones)</td><td><span class="tag g">Buổi 3</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Budget bottom-up</td><td><span class="tag n">Ming Lam</span></td><td>Tuyết Anh (creative cost) · Trần Thư (program cost) · Thảo Uyên (kiểm tra WBS link)</td><td><span class="tag g">Buổi 3</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Procurement / Vendor Plan</td><td><span class="tag n">Ming Lam</span></td><td>Sương duyệt tiêu chí</td><td><span class="tag g">Buổi 3</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Risk Register</td><td><span class="tag n">Minh Phương</span></td><td>Tất cả điền risk domain mình · Sương duyệt</td><td><span class="tag g">Buổi 3</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Ops Pack (Run sheet + Readiness + Contingency)</td><td><span class="tag e">Sương + Trần Thư</span></td><td>Minh Phương (contingency) · Thảo Uyên (closure)</td><td><span class="tag e">Buổi 4</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Change Control Process + Change Log</td><td><span class="tag n">Minh Phương</span></td><td>Sương duyệt</td><td><span class="tag e">Buổi 4</span></td></tr>
+      <tr><td style="color:var(--tx);font-weight:500">Báo cáo Agency cuối kỳ (11 mục)</td><td><span class="tag n">Thảo Uyên</span> compile</td><td>Tất cả nộp phần mình · Sương duyệt tổng</td><td><span class="tag g">Trước 20/6</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- PHÂN CÔNG CHI TIẾT -->
+<div class="tab" id="tab-mb">
+  <div class="info yw"><strong>Màu dot:</strong> <span style="color:var(--ag)">●</span> Owned — tự chủ thực hiện &nbsp;·&nbsp; <span style="color:var(--gn)">●</span> Decision — quyền phê duyệt &nbsp;·&nbsp; <span style="color:var(--yw)">●</span> Foundation — cả nhóm cùng làm &nbsp;·&nbsp; <span style="color:var(--tx3)">●</span> Support</div>
+  <div class="mg" id="members-grid"></div>
+</div>
+
+<!-- KẾ HOẠCH TUẦN -->
+<div class="tab" id="tab-tl">
+  <div class="info gn">Mỗi giai đoạn có <strong>soft deadline nội bộ (D-5)</strong> — cần bản nháp để Lead review trước khi trình. Task được phân theo domain, không phải "tất cả làm tất cả".</div>
+  <div id="tl-con"></div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="tab" id="tab-dl">
+  <div id="dl-con"></div>
+</div>
+
+<!-- QUY TRÌNH -->
+<div class="tab" id="tab-pr">
+  <div class="st">Hệ thống 2 deadline</div>
+  <div class="dls">
+    <div class="dp d7"><div class="dp-lb">Bước 1 · D-5</div><div class="dp-t">📝 Bản nháp thô</div><div class="dp-d">Mỗi deliverable cần nháp trên Google Docs trước 5 ngày. Không cần hoàn chỉnh — đủ để Lead nhìn thấy hướng và góp ý.</div></div>
+    <div class="dp d3"><div class="dp-lb">Bước 2 · D-2</div><div class="dp-t">🔄 Review nội bộ</div><div class="dp-d">Lead review, comment trực tiếp trên doc. Mọi thay đổi lớn phải báo trước D-2. Sau đó chỉ chỉnh nhỏ.</div></div>
+    <div class="dp d0"><div class="dp-lb">Bước 3 · D-0</div><div class="dp-t">✅ Nộp / Trình</div><div class="dp-d">Không có bất ngờ vì đã review từ D-2. Ai cũng nắm nội dung. Lead approve = có thể giải thích mọi quyết định.</div></div>
+  </div>
+  <div class="st">Trước và sau mỗi buổi thực hành</div>
+  <div class="pg">
+    <div class="pc3">
+      <h3>📋 Trước mỗi buổi thực hành</h3>
+      <div class="stp"><div class="sn">1</div><div class="sc">Mỗi người <strong>chuẩn bị đầu vào theo domain:</strong> câu hỏi khai thác (Buổi 1), nhận xét Charter/Scope (Buổi 2), câu hỏi phản biện khả thi (Buổi 3), tình huống thay đổi (Buổi 4).</div></div>
+      <div class="stp"><div class="sn">2</div><div class="sc"><strong>Sương tổng hợp</strong> thành agenda + bộ câu hỏi thống nhất. Share trên Zalo trước 24h.</div></div>
+      <div class="stp"><div class="sn">3</div><div class="sc"><strong>Toàn nhóm dress code,</strong> chuẩn bị bàn họp, tài liệu in, laptop. Livestream group lớp từ đầu. 60 phút — không kéo dài.</div></div>
+    </div>
+    <div class="pc3">
+      <h3>⚡ Sau mỗi buổi thực hành</h3>
+      <div class="stp"><div class="sn">1</div><div class="sc"><strong>Trần Thư</strong> ghi biên bản, post action list lên Zalo trong 2h. Tag từng người theo task cụ thể.</div></div>
+      <div class="stp"><div class="sn">2</div><div class="sc"><strong>Mỗi Owner domain</strong> cập nhật tài liệu theo feedback, share link doc mới trên Zalo.</div></div>
+      <div class="stp"><div class="sn">3</div><div class="sc"><strong>Sương</strong> kiểm tra linkage: Charter → Scope → WBS → OBS → RACI → Gantt → Budget → Risk. Nếu có mâu thuẫn → báo Owner liên quan xử lý.</div></div>
+    </div>
+  </div>
+  <div class="st">Quyền quyết định</div>
+  <table class="tbl dec" style="margin-bottom:24px">
+    <thead><tr><th>Tình huống</th><th>Người quyết định</th><th>Hỏi thêm ai</th><th>Thời gian tối đa</th></tr></thead>
+    <tbody>
+      <tr><td>Hướng concept & creative direction</td><td><span class="tag n">Tuyết Anh</span></td><td>Sương xác nhận nếu ảnh hưởng budget</td><td style="color:var(--gn)">Ngay</td></tr>
+      <tr><td>Nội dung Charter, Scope, WBS, OBS, Gantt</td><td><span class="tag n">Sương + Thảo Uyên</span></td><td>NTr nếu thay đổi scope lớn</td><td style="color:var(--gn)">4h</td></tr>
+      <tr><td>RACI — gán trách nhiệm từng WP</td><td><span class="tag n">Trần Thư</span></td><td>Thảo Uyên (từ WBS) · Sương duyệt cuối</td><td style="color:var(--gn)">4h</td></tr>
+      <tr><td>Budget, vendor, procurement</td><td><span class="tag n">Ming Lam</span></td><td>Sương duyệt con số cuối</td><td style="color:var(--gn)">4h</td></tr>
+      <tr><td>Risk register + Change control</td><td><span class="tag n">Minh Phương</span></td><td>Sương duyệt</td><td style="color:var(--gn)">4h</td></tr>
+      <tr><td>Trả lời câu hỏi trong buổi thực hành (Agency)</td><td><span class="tag n">Sương</span></td><td>Owner domain whisper nếu biết câu trả lời</td><td style="color:var(--yw)">Tức thì</td></tr>
+      <tr><td>Phê duyệt phía Client (scope, change, đánh giá)</td><td><span class="tag e">Nhóm trưởng</span></td><td>Minh Phương về nội dung brief</td><td style="color:var(--gn)">2h</td></tr>
+      <tr><td>Xung đột lịch / ưu tiên hai dự án</td><td><span class="tag e">Nhóm trưởng</span></td><td>—</td><td style="color:var(--gn)">Ngay</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<script>
+function T(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  event.target.classList.add('on');
+}
+
+const schedule=[
+  {d:'20/3 (T6)',t:'study',c:'Giới thiệu học phần, chia nhóm, Chương 1',p:'Thành lập nhóm · Đọc kỹ 2 file hướng dẫn quá trình và dự án nhóm · Thảo luận cách làm việc',s:'—'},
+  {d:'27/3 (T6)',t:'study',c:'Chương 1 + 2: WBS, OBS, phân bổ công việc',p:'Cả nhóm đọc brief VINAMA và ghi câu hỏi khai thác theo domain vào doc chung trước Buổi 1',s:'—'},
+  {d:'28/3 (T7)',t:'meet',c:'Meeting VINAMA — buổi làm quen / kick-off',p:'Sương dẫn dắt · Ghi nhận thông tin sơ bộ · Tham khảo (không phải phỏng vấn chính thức)',s:'Ghi chú sơ bộ nếu có meeting'},
+  {d:'3/4 (T6)',t:'cls',c:'Buổi QT 1 — Khởi động & Khai thác nhu cầu',p:'Agency: bộ câu hỏi khai thác theo domain · Client: Brief Charity v1 · Dress code · Livestream',s:'Client Brief Charity v1 · Biên bản meeting · Action list'},
+  {d:'10/4 (T6)',t:'study',c:'Chương 2 (tiếp) + Chương 3: tiến độ, ngân sách, vendor',p:'Agency: Sương + Thảo Uyên draft Charter. Tuyết Anh draft Creative Direction. · Client: Minh Phương hoàn thiện Brief',s:'—'},
+  {d:'17/4 (T6)',t:'cls',c:'Buổi QT 2 — Khóa Hiến chương & Phạm vi',p:'Agency: Charter v1 · Scope v1 · Danh mục deliverables · Client: tiêu chí đánh giá · Dress code · Livestream',s:'Charter v1 · Scope Statement v1 · Danh mục deliverables · Tiêu chí đánh giá'},
+  {d:'24/4 (T6)',t:'warn',c:'Buổi học: Chương 3 + Chương 4 — có lớp học',p:'⚠ Buổi học thực — phải dự. Agency tiếp tục build WBS + OBS ngoài giờ học.',s:'—'},
+  {d:'8/5 (T6)',t:'free',c:'Buổi tự học — không có tiết, sprint WBS/Budget/Risk',p:'Họp nhóm toàn bộ: sprint WBS + OBS + Gantt nháp + Budget nháp + Risk Register nháp. Sương tổ chức Mental Simulation Session.',s:'Nội bộ: WBS + Budget + Risk nháp'},
+  {d:'15/5 (T6)',t:'cls',c:'Buổi QT 3 — Lập kế hoạch chi tiết',p:'Agency: WBS + OBS + RACI + Gantt + Budget + Procurement + Risk · Client: câu hỏi phản biện · Dress code · Livestream',s:'Bộ kế hoạch chi tiết · Phiếu nhận xét giữa kỳ'},
+  {d:'22/5 (T6)',t:'cls',c:'Buổi QT 4 — Rà soát vận hành & Thay đổi',p:'Agency: Ops Pack + Change Log + Risk Response cập nhật · Client: tình huống thay đổi giả định · Dress code · Livestream',s:'Ops Pack rút gọn · Change Log mẫu · Risk Response cập nhật'},
+  {d:'Trước 20/6',t:'exam',c:'Nộp báo cáo cuối kỳ · Chuẩn bị phản biện với GV',p:'Nộp báo cáo Agency (11 mục) + Hồ sơ Client Charity + Slide bảo vệ trước ngày 20/6. GV ấn định ngày phản biện sau đó.',s:'Báo cáo Agency · Hồ sơ Client Charity · Slide phản biện'},
+];
+
+const orgData=[
+  {role:'Project Director',name:'Thanh Sương',cls:'',tagline:'Điều hành toàn dự án. Dẫn dắt 4 buổi thực hành. Phê duyệt mọi tài liệu và đảm bảo linkage giữa các tài liệu.',owns:['Charter (mục tiêu SMART, stakeholders, budget cap, sign-off)','Agenda + điều phối 4 buổi thực hành trong 60 phút','Ops Pack (cùng Trần Thư)','Linkage audit sau mỗi lần cập nhật tài liệu']},
+  {role:'Creative Director',name:'Tuyết Anh',cls:'',tagline:'Định hướng creative và không gian sự kiện ở cấp độ kế hoạch. Output là tài liệu concept planning, không phải file thiết kế thực thi.',owns:['Creative Direction Document: Big Idea · Visual Direction · Key Message','Stage & Space Layout Specification (mô tả + sơ đồ sơ bộ)','Work packages nhánh Creative cho WBS','Câu hỏi khai thác về aesthetic direction, brand, venue tại Buổi 1']},
+  {role:'Planning & Scheduling Lead',name:'Thảo Uyên',cls:'',tagline:'Xây cấu trúc phân rã công việc và tiến độ. WBS ↔ OBS ↔ Gantt phải nhất quán. Compile báo cáo cuối kỳ.',owns:['Scope Statement đầy đủ','WBS mã hóa Level 1–3 (≥25 WP)','OBS (map với WBS Level 2)','Gantt Chart (milestones + dependencies + critical path)','Compile báo cáo Agency 11 mục']},
+  {role:'Operations Director',name:'Trần Thư',cls:'',tagline:'Kế hoạch vận hành chương trình và phân quyền trách nhiệm. RACI phải trace được về OBS và WBS.',owns:['RACI Matrix: 15–25 WP, đúng 1 Accountable, trace về OBS','Program Rundown: timeline chương trình + yêu cầu kỹ thuật','Run Sheet: tài liệu kế hoạch ops theo mốc 15–30 phút','Biên bản tất cả buổi họp · Tracking action items']},
+  {role:'Finance & Vendor Lead',name:'Ming Lam',cls:'bt',tagline:'Budget từng dòng theo WBS và vendor comparison. Mọi con số có nguồn tham khảo rõ ràng.',owns:['Vendor research: 5 hạng mục, ≥3 options mỗi loại, có giá + nguồn','Budget bottom-up: từng line item theo WBS','Procurement Plan: make-or-buy · tiêu chí chọn · lịch thanh toán theo mốc','Câu hỏi khai thác về budget breakdown, vendor relationships tại Buổi 1']},
+  {role:'Risk & Change Manager',name:'Minh Phương',cls:'',tagline:'Risk Register và Change Control phía Agency. Đồng thời là Client PM và người soạn toàn bộ hồ sơ Client cho Charity Music Night.',owns:['Risk Register: ≥15 risks thực tế, 8 cột (trigger · xác suất · tác động · mitigation · contingency · owner)','Change Control Process + Change Log template','Client Brief Charity đủ 6 mục + Rubric đánh giá agency','Câu hỏi phản biện từng buổi QT + Phiếu nhận xét có dẫn chứng']},
+  {role:'Account Director (dual)',name:'Nhóm trưởng',cls:'cl',tagline:'Cầu nối Client VINAMA và Agency team. Phê duyệt cuối cùng cả hai phía. Client PM cho Charity Music Night.',owns:['Agency: review & approve tất cả tài liệu trước mỗi buổi — đọc thật, comment cụ thể','Agency: câu hỏi khai thác về mục tiêu thực sự, success definition của VINAMA','Client: dẫn dắt 4 buổi QT phía Client, phê duyệt scope + change request','Client: soạn 2–3 tình huống thay đổi giả định có căn cứ cho Buổi 4']},
+];
+
+const members=[
+  {n:'Nhóm trưởng',t:'cl',role:'Account Director (Agency) · Client PM (Charity)',pA:35,pC:65,
+   tagline:'Phê duyệt cuối phía Agency (đọc thật, không ký tượng trưng) và dẫn dắt toàn bộ phía Client. Điều phối khi hai dự án xung đột.',
+   tasks:[
+     {c:'f',l:'Câu hỏi khai thác Buổi 1',txt:'Soạn 4–5 câu về: mục tiêu thực sự của ban lãnh đạo VINAMA (ngoài "kỷ niệm"), cơ chế phê duyệt nội bộ, định nghĩa thành công sau sự kiện, ai là stakeholder quan trọng nhất cần thuyết phục'},
+     {c:'d',l:'Phê duyệt tài liệu Agency',txt:'Trước mỗi buổi QT: đọc toàn bộ tài liệu Agency, comment cụ thể trên doc. Approve = có thể trả lời câu hỏi về bất kỳ quyết định nào trong tài liệu — không phải approve hình thức'},
+     {c:'d',l:'Dẫn dắt 4 buổi QT phía Client',txt:'Mở đầu: trình lại yêu cầu Client. Giữa: đặt câu hỏi xác nhận scope, phản biện dựa trên brief. Cuối: ra phản hồi chính thức, chốt action. Không để agency "trình một chiều" trong 60 phút'},
+     {c:'o',l:'Tình huống thay đổi Buổi 4',txt:'Soạn trước 2–3 change scenarios có lý do thực tế và con số cụ thể — ví dụ "VINAMA yêu cầu thêm 1 tiết mục nhưng không tăng budget" hoặc "Ngày sự kiện dịch lại 1 tuần do lịch lãnh đạo"'},
+     {c:'d',l:'Điều phối cross-role',txt:'Khi lịch hai dự án xung đột: quyết ngay, ưu tiên deadline gần hơn. Ủy quyền Minh Phương chủ trì nội dung Client khi vắng — nhưng quyền phê duyệt vẫn ở NTr'},
+   ],
+   note:'Phê duyệt = thực sự hiểu, không ký tên. Buổi phản biện GV sẽ hỏi "tại sao" mỗi quyết định trong tài liệu — nếu chỉ approve hình thức thì không thể hỗ trợ team khi bị hỏi.'
+  },
+  {n:'Thanh Sương',t:'ag',role:'Project Director · Agency PM',pA:90,pC:10,
+   tagline:'Dẫn dắt toàn bộ Agency. Chịu trách nhiệm cuối về chất lượng hồ sơ và khả năng bảo vệ của team.',
+   tasks:[
+     {c:'f',l:'Câu hỏi khai thác Buổi 1',txt:'Soạn 5–6 câu về: cơ cấu ra quyết định VINAMA, ưu tiên khi budget và quality xung đột, điều không được xảy ra dưới mọi hoàn cảnh, stakeholder nội bộ có thể cản trở'},
+     {c:'o',l:'Project Charter',txt:'Soạn Charter 8 mục: (1) Project background; (2) Objectives SMART ≥3; (3) Stakeholders; (4) High-level deliverables; (5) Budget cap + logic trade-off; (6) Assumptions; (7) Constraints; (8) Sign-off. Mỗi mục phải giải thích được "tại sao", không chỉ điền form'},
+     {c:'d',l:'Dẫn dắt 4 buổi thực hành',txt:'Mở đầu bằng agenda (5 phút) → nội dung chính (35–40 phút) → chốt action items (5 phút). Quản lý 60 phút chặt. Khi bị hỏi ngoài chuẩn bị: "chúng tôi sẽ xác nhận lại trong 48h" — không đoán'},
+     {c:'o',l:'Ops Pack (cùng Trần Thư)',txt:'Sau Buổi 3: tổng hợp Ops Pack gồm run sheet rút gọn + readiness checklist + contingency top 5 risks. Đây là kế hoạch vận hành, không phải thực thi'},
+     {c:'d',l:'Linkage audit',txt:'Sau mỗi lần cập nhật tài liệu: đảm bảo Charter → Scope → WBS → OBS → RACI → Gantt → Budget → Risk nhất quán. Khi một chỗ thay đổi → báo Owner liên quan cập nhật ngay'},
+   ],
+   note:'Buổi phản biện sẽ hỏi "tại sao" chứ không hỏi "cái gì". Mỗi quyết định trong hồ sơ phải có lý giải — chuẩn bị từ đầu, không đợi đến trước buổi bảo vệ.'
+  },
+  {n:'Tuyết Anh',t:'ag',role:'Creative Director',pA:75,pC:25,
+   tagline:'Định hướng sáng tạo và không gian sự kiện ở cấp độ kế hoạch. Output là tài liệu concept planning để feed vào WBS và Scope — không phải file thiết kế thực thi.',
+   tasks:[
+     {c:'f',l:'Câu hỏi khai thác Buổi 1',txt:'Soạn 4–5 câu về: VINAMA có brand guidelines / màu nhận diện? Họ muốn khách cảm nhận gì sau sự kiện? Có reference sự kiện nào họ thích? Venue nào đang cân nhắc? Hạng mục nào nhất định phải có (VD: không gian check-in riêng VIP)?'},
+     {c:'o',l:'Creative Direction Document',txt:'Soạn 3–4 trang: (1) Big Idea — tên concept, slogan, lý giải phù hợp 15 năm VINAMA; (2) Atmosphere Direction — màu sắc, ánh sáng, âm nhạc nền, vật liệu; (3) Key Message hierarchy; (4) 2 activation ideas. Document feed vào concept section của Charter và creative scope của Scope.'},
+     {c:'o',l:'Stage & Space Layout Specification',txt:'Mô tả + sơ đồ sơ bộ mặt bằng: vị trí sân khấu, màn hình, seated 300 khách, reception/check-in, photo corner, lối VIP. Tài liệu này feed vào WBS (venue setup WP) và Budget (venue layout cost).'},
+     {c:'o',l:'Work packages nhánh Creative cho WBS',txt:'Liệt kê tất cả WP thuộc nhánh Creative: concept development · stage design brief · visual identity brief · signage plan · guest experience design · briefing vendor creative. Gửi Thảo Uyên trước 12/4 để tích hợp vào WBS.'},
+     {c:'s',l:'Hỗ trợ format báo cáo',txt:'Đảm bảo visual presentation báo cáo nhất quán, dễ đọc'},
+   ],
+   note:'Task chính là creative planning documents — không phải KV, poster hay video thực tế. Khi bị hỏi trong buổi phản biện về creative direction, phải giải thích được tại sao concept đó phù hợp với mục tiêu của VINAMA trong Charter.'
+  },
+  {n:'Thảo Uyên',t:'ag',role:'Planning & Scheduling Lead',pA:90,pC:10,
+   tagline:'Xây bộ xương dự án: WBS + OBS + Gantt. Các tài liệu phải liên kết nhau. Compile báo cáo cuối kỳ.',
+   tasks:[
+     {c:'o',l:'Scope Statement',txt:'(1) IN-SCOPE — từng work stream được thực hiện; (2) OUT-OF-SCOPE — rõ ràng và có lý do; (3) Deliverables — mỗi deliverable có acceptance criteria đo được; (4) Change control principle — khi nào được phép thay đổi scope'},
+     {c:'o',l:'WBS mã hóa',txt:'Level 1 = tổng; Level 2 = 5–6 work streams; Level 3 = work packages giao được (≥25 WP). Mã hóa 1.0, 1.1, 1.1.1. WBS phải tích hợp input từ tất cả domain leads (Tuyết Anh gửi creative WP, Trần Thư gửi program WP, Ming Lam gửi logistics WP).'},
+     {c:'o',l:'OBS (Organizational Breakdown Structure)',txt:'Org chart Agency team: Project Director → 5 function leads → thành viên. Map từng function với Level 2 WBS tương ứng. Trình bày có màu sắc rõ ràng để đối chiếu với RACI.'},
+     {c:'o',l:'Gantt Chart',txt:'Google Sheets: tất cả WP có duration + start + end theo logic dependencies thực tế event planning (venue confirmation trước concept finalize; vendor brief sau concept xong...). Highlight ≥5 milestones. Chỉ rõ critical path.'},
+     {c:'o',l:'Compile báo cáo cuối kỳ',txt:'Tổng hợp báo cáo Agency 11 mục từ output tất cả domain leads. Đủ mục · liên kết logic · format nhất quán · mục lục · đánh số trang · nộp trước 20/6.'},
+   ],
+   note:'Nếu WBS thay đổi → báo ngay Ming Lam (cập nhật budget) và Trần Thư (cập nhật RACI). Tài liệu của Thảo Uyên là "bộ khung" — nếu sai ở đây thì các tài liệu khác cũng sai theo.'
+  },
+  {n:'Trần Thư',t:'ag',role:'Operations Director',pA:80,pC:20,
+   tagline:'Kế hoạch vận hành chương trình và phân quyền trách nhiệm. RACI là tài liệu chứng minh mọi công việc đều có người chịu trách nhiệm cụ thể.',
+   tasks:[
+     {c:'f',l:'Câu hỏi khai thác Buổi 1',txt:'Soạn 4–5 câu về: VINAMA muốn chương trình có cấu trúc thế nào (gala dinner + show? reception + presentation?), có tiết mục bắt buộc không, khách VIP cần flow riêng không, mốc nào trong chương trình là "non-negotiable"'},
+     {c:'o',l:'RACI Matrix',txt:'Lập RACI cho 15–25 WP trọng tâm từ WBS: R (thực hiện) · A (chịu trách nhiệm kết quả — chỉ 1 người mỗi WP) · C (được tham vấn) · I (được thông báo). Kiểm tra: không WP nào thiếu A; không ai overload R quá nhiều; trace từ RACI → OBS → WBS.'},
+     {c:'o',l:'Program Rundown',txt:'Timeline chương trình ngày sự kiện: từng hoạt động với thời gian, thời lượng, PIC (chức danh), yêu cầu AV/lighting, ghi chú. Document là input để Thảo Uyên làm Gantt và Ming Lam tính cost program.'},
+     {c:'o',l:'Run Sheet (tài liệu kế hoạch ops)',txt:'Bảng theo mốc 15–30 phút: từ venue setup đến closedown. Cột: Thời gian · Hoạt động · PIC · Yêu cầu kỹ thuật · Contingency. Khi viết tự hỏi "nếu X xảy ra, xử lý thế nào?" để phát hiện lỗ hổng kế hoạch.'},
+     {c:'o',l:'Biên bản & Tracking',txt:'Ghi biên bản sau mỗi buổi họp quan trọng, share trong 2h. Duy trì tracking action items: Task · Owner · Deadline · Status. Nhắc trên Zalo khi task đến hạn trong 2 ngày.'},
+   ],
+   note:'RACI phải trace về OBS — nếu một WP có R là người không thuộc function nào trong OBS thì cơ cấu tổ chức có vấn đề. Cần WBS từ Thảo Uyên trước khi lập RACI — không làm song song từ đầu.'
+  },
+  {n:'Ming Lam',t:'bt',role:'Finance & Vendor Lead',pA:60,pC:40,
+   tagline:'Mọi con số trong budget phải có căn cứ từ vendor research. Budget sẽ bị phản biện kỹ tại Buổi 3 — phải giải thích được từng dòng.',
+   tasks:[
+     {c:'f',l:'Câu hỏi khai thác Buổi 1',txt:'Soạn 4–5 câu về: VINAMA phân bổ 500tr theo hạng mục thế nào? Có vendor nào đã làm việc muốn dùng lại? Timeline thanh toán của họ? Khoản nào có thể linh hoạt khi overrun?'},
+     {c:'o',l:'Vendor Research',txt:'Bảng so sánh 5 hạng mục: (1) Venue indoor Q1/Q3/Q10 — ≥3 options với tên, địa chỉ, sức chứa, giá, facilities; (2) AV+Lighting — 2 công ty; (3) Catering — giá đầu người 2 menu; (4) Photographer+Videographer; (5) MC+Band acoustic. Ghi rõ nguồn từng số liệu.'},
+     {c:'o',l:'Budget bottom-up',txt:'Mỗi line item theo WBS: Hạng mục · WP code · Quantity · Unit price · Total · Assumption · Nguồn. Nhóm theo work stream. Cuối: tổng → + contingency 10% → so sánh ngân sách 500tr. Đánh dấu hàng nào có thể cắt/thương lượng nếu vượt.'},
+     {c:'o',l:'Procurement Plan',txt:'Make-or-buy decision từng hạng mục + tiêu chí chọn vendor (ví dụ venue: "sức chứa ≥300, Q1/Q3/Q10, acoustic tốt, giá ≤80tr/ngày") + lịch thanh toán theo mốc dự án. Vendor comparison matrix dùng data research.'},
+     {c:'s',l:'Data cho Client Charity',txt:'Số liệu TNGT VN 2023–2025 + 2 case study charity event cho Minh Phương dùng trong Brief Charity'},
+   ],
+   note:'Research phải có nguồn rõ — nếu là ước tính thì ghi "market rate ước tính" và giải thích được. Mỗi dòng trong budget sẽ bị hỏi tại Buổi 3: "căn cứ nào để đưa ra con số này?"'
+  },
+  {n:'Minh Phương',t:'cl',role:'Risk & Change Manager (Agency) · Client PM (Charity)',pA:30,pC:70,
+   tagline:'Risk Register và Change Control phía Agency. Build toàn bộ hồ sơ phía Client cho Charity Music Night.',
+   tasks:[
+     {c:'f',l:'Câu hỏi khai thác Buổi 1 (Agency)',txt:'Soạn 4–5 câu về: VINAMA lo ngại điều gì nhất? Đã từng tổ chức sự kiện tương tự gặp vấn đề gì? Quy trình phê duyệt thay đổi? Ai là người có thể phản đối quyết định sự kiện nội bộ?'},
+     {c:'o',l:'Risk Register',txt:'≥15 risks thực tế của VINAMA event (không dùng risk chung chung). Mỗi risk: Mô tả cụ thể · Trigger dấu hiệu sớm · Xác suất (%) · Mức tác động (L/M/H + thiệt hại VNĐ ước tính) · Risk score · Mitigation plan · Contingency plan · Owner. Input từ Mental Simulation Session (Sương tổ chức trước Buổi 3).'},
+     {c:'o',l:'Change Control Process',txt:'Quy trình: tiếp nhận → đánh giá tác động (WBS, Gantt, Budget nào bị ảnh hưởng) → phân loại (minor/major) → phê duyệt (minor: Sương; major: Sương + NTr) → cập nhật tài liệu → thông báo. Kèm Change Log template.'},
+     {c:'o',l:'Client Brief Charity — 6 mục',txt:'(1) Bối cảnh + số liệu TNGT; (2) Must-have/Nice-to-have/Must-not ≥5 items mỗi loại có lý giải; (3) Ràng buộc venue/thời gian/pháp lý; (4) Ngân sách trần + logic trade-off; (5) Tiêu chí đánh giá agency (4–5 tiêu chí có thang điểm); (6) Change request template'},
+     {c:'o',l:'Câu hỏi phản biện + Phiếu nhận xét',txt:'Trước mỗi buổi QT: 5–6 câu dựa trực tiếp vào brief, ghi rõ "căn cứ từ mục nào". Sau mỗi buổi: điền phiếu nhận xét theo rubric với dẫn chứng cụ thể — không nhận xét chung chung.'},
+   ],
+   note:'Risk Register sẽ bị phản biện kỹ nhất vì phản ánh khả năng tư duy thực tiễn. Sau Mental Simulation Session sẽ có thêm nhiều risks thực tế hơn — chờ output từ buổi đó để hoàn thiện.'
+  },
+];
+
+const weeks=[
+  {w:'26/3–3/4',ph:'Chuẩn bị khai thác · Buổi QT 1',t:'ug',
+   soft:'30/3: Bộ câu hỏi khai thác 7 domain đã soạn xong trên doc chung để Sương tổng hợp',
+   hard:'3/4: Buổi QT 1 — Agency phỏng vấn khai thác nhu cầu VINAMA. Client trình Brief Charity v1.',
+   tasks:[
+     {n:'NTr',t:'cl',items:[
+       {c:'f',txt:'Họp kick-off 26/3: thiết lập doc chung, phân công domain, hướng dẫn cách điền câu hỏi'},
+       {c:'f',txt:'Soạn câu hỏi domain của mình: mục tiêu thực sự VINAMA, success definition'},
+       {c:'o',txt:'Draft Brief Charity mục 1 (Bối cảnh) + mục 2 (Must/Nice/Must-not) — nháp 30/3'},
+     ]},
+     {n:'Sương',t:'ag',items:[
+       {c:'f',txt:'Soạn câu hỏi domain: cơ chế phê duyệt, stakeholders, budget priority, điều không được xảy ra'},
+       {c:'o',txt:'Tổng hợp câu hỏi 7 domain → lọc 10–12 câu quan trọng nhất → share Zalo trước 24h'},
+       {c:'d',txt:'Dẫn dắt Buổi QT 1: agenda rõ, 60 phút, chốt action items cuối buổi'},
+     ]},
+     {n:'Tuyết Anh',t:'ag',items:[
+       {c:'f',txt:'Soạn câu hỏi domain: brand guidelines VINAMA, aesthetic references, venue preferences'},
+     ]},
+     {n:'Thảo Uyên',t:'ag',items:[
+       {c:'f',txt:'Soạn câu hỏi domain: timeline constraints, venue considerations, key milestones cứng'},
+       {c:'o',txt:'Tạo Scope Statement template + WBS outline Level 1–2 (chỉ tạo cấu trúc, chưa điền)'},
+     ]},
+     {n:'Trần Thư',t:'ag',items:[
+       {c:'f',txt:'Soạn câu hỏi domain: cấu trúc chương trình, tiết mục bắt buộc, VIP flow'},
+       {c:'o',txt:'Ghi biên bản Buổi QT 1, post action list lên Zalo trong 2h'},
+     ]},
+     {n:'Ming Lam',t:'bt',items:[
+       {c:'f',txt:'Soạn câu hỏi domain: phân bổ ngân sách, vendor relationships sẵn có, timeline thanh toán'},
+       {c:'o',txt:'Bắt đầu research venue indoor Q1/Q3/Q10 (3 options với giá sơ bộ)'},
+     ]},
+     {n:'Minh Phương',t:'cl',items:[
+       {c:'f',txt:'Soạn câu hỏi domain: lo ngại VINAMA, lịch sử sự kiện tương tự, quy trình change approval'},
+       {c:'o',txt:'Draft Brief Charity mục 3 (Ràng buộc) + mục 4 (Ngân sách trần) — nháp 30/3'},
+     ]},
+   ]
+  },
+  {w:'4/4–17/4',ph:'Charter · Scope · Buổi QT 2',t:'cl2',
+   soft:'12/4: Charter + Scope nháp xong, share link. Brief Charity hoàn chỉnh.',
+   hard:'17/4: Buổi QT 2 — Agency trình Charter + Scope. Client phê duyệt và xác nhận phạm vi.',
+   tasks:[
+     {n:'NTr',t:'cl',items:[
+       {c:'d',txt:'Review Charter trước 14/4 — comment cụ thể (không "ok"). Approve = có thể giải thích mọi quyết định trong Charter'},
+       {c:'d',txt:'Dẫn dắt buổi Client tại Buổi QT 2: phản hồi Charter, xác nhận ưu tiên và deliverables'},
+     ]},
+     {n:'Sương',t:'ag',items:[
+       {c:'o',txt:'Draft Charter đầy đủ 8 mục — nháp 9/4, final 14/4'},
+       {c:'d',txt:'Review Scope Statement của Thảo Uyên trước 15/4. Dẫn dắt Buổi QT 2.'},
+     ]},
+     {n:'Tuyết Anh',t:'ag',items:[
+       {c:'o',txt:'Draft Creative Direction Document — nháp 10/4. Share Sương để tích hợp concept section vào Charter'},
+       {c:'o',txt:'Draft Stage & Space Layout Specification — nháp 10/4. Share Thảo Uyên để làm WBS venue section'},
+       {c:'o',txt:'List work packages nhánh Creative — gửi Thảo Uyên trước 12/4'},
+     ]},
+     {n:'Thảo Uyên',t:'ag',items:[
+       {c:'o',txt:'Draft Scope Statement đầy đủ — nháp 10/4, final 14/4. Tích hợp input từ Tuyết Anh và Trần Thư'},
+       {c:'o',txt:'Bắt đầu WBS Level 1–3: thu thập work packages từ tất cả domain leads trước 12/4'},
+     ]},
+     {n:'Trần Thư',t:'ag',items:[
+       {c:'o',txt:'Draft Program Rundown sơ bộ dựa trên thông tin Buổi QT 1 — nháp 10/4. Gửi Thảo Uyên làm WBS program section'},
+       {c:'o',txt:'Ghi biên bản Buổi QT 2, update tracking sheet'},
+     ]},
+     {n:'Ming Lam',t:'bt',items:[
+       {c:'o',txt:'Hoàn thiện vendor research 5 hạng mục — nháp 10/4. Gửi Thảo Uyên làm WBS logistics section'},
+       {c:'o',txt:'Draft Budget framework: các nhóm chi phí chính theo work stream — nháp 12/4'},
+     ]},
+     {n:'Minh Phương',t:'cl',items:[
+       {c:'o',txt:'Hoàn thiện Brief Charity đủ 6 mục — nháp 12/4, final 15/4'},
+       {c:'o',txt:'Soạn rubric đánh giá agency (5 tiêu chí, thang điểm rõ) cho Buổi QT 2'},
+       {c:'o',txt:'Soạn 5 câu hỏi phản biện Buổi QT 2 — mỗi câu ghi rõ "căn cứ từ brief mục nào"'},
+     ]},
+   ]
+  },
+  {w:'18/4–15/5',ph:'Bộ kế hoạch chi tiết · 8/5 sprint · Buổi QT 3',t:'cl2',
+   soft:'10/5: WBS + OBS + RACI + Gantt + Budget + Risk nháp xong (8/5 tự học — sprint chính)',
+   hard:'15/5: Buổi QT 3 — Agency trình bộ kế hoạch chi tiết. Client phản biện tính khả thi.',
+   tasks:[
+     {n:'NTr',t:'cl',items:[
+       {c:'d',txt:'🟡 8/5: Chủ trì họp nhóm sprint — check tiến độ, phân công phần còn thiếu'},
+       {c:'d',txt:'Review tổng thể bộ tài liệu trước 13/5. Chuẩn bị câu hỏi phản biện về ngân sách + tiến độ'},
+     ]},
+     {n:'Sương',t:'ag',items:[
+       {c:'o',txt:'🟡 8/5: Tổ chức Mental Simulation Session (30–45 phút): cả team đi qua kế hoạch ngày sự kiện trong đầu, mỗi người liệt kê điều có thể sai trong domain mình → feed vào Risk Register'},
+       {c:'d',txt:'Review tổng thể trước 13/5. Dẫn dắt Buổi QT 3.'},
+     ]},
+     {n:'Tuyết Anh',t:'ag',items:[
+       {c:'o',txt:'Finalize Creative Direction Document + Stage Layout Spec — xong trước 10/5'},
+       {c:'s',txt:'Xác nhận work packages nhánh Creative với Thảo Uyên'},
+     ]},
+     {n:'Thảo Uyên',t:'ag',items:[
+       {c:'o',txt:'🟡 8/5 sprint: WBS hoàn chỉnh ≥25 WP + OBS đầy đủ + Gantt Chart với milestones và critical path'},
+       {c:'o',txt:'Chuẩn bị tài liệu nộp Buổi QT 3'},
+     ]},
+     {n:'Trần Thư',t:'ag',items:[
+       {c:'o',txt:'🟡 8/5 sprint: RACI Matrix hoàn chỉnh 15–25 WP (dựa trên WBS của Thảo Uyên)'},
+       {c:'o',txt:'Program Rundown chi tiết + Run Sheet sơ bộ — nháp 8/5, final 13/5'},
+     ]},
+     {n:'Ming Lam',t:'bt',items:[
+       {c:'o',txt:'🟡 8/5 sprint: Budget bottom-up từng line item + Procurement Plan hoàn chỉnh'},
+       {c:'s',txt:'Điền cột "giá tham khảo" và "nguồn" cho từng WP logistics trong WBS của Thảo Uyên'},
+     ]},
+     {n:'Minh Phương',t:'cl',items:[
+       {c:'o',txt:'🟡 8/5 sprint: Risk Register ≥15 risks đầy đủ 8 cột (dùng kết quả Mental Simulation)'},
+       {c:'o',txt:'Soạn 6 câu hỏi phản biện Buổi QT 3 — hỏi được từng con số budget và từng mốc Gantt'},
+       {c:'o',txt:'Phiếu nhận xét giữa kỳ — rubric + dẫn chứng cụ thể từ tài liệu Agency trình'},
+     ]},
+   ]
+  },
+  {w:'16/5–22/5',ph:'Ops Plan · Change Control · Buổi QT 4',t:'ug',
+   soft:'19/5: Ops Pack + Change Log + Risk Response cập nhật nháp xong',
+   hard:'22/5: Buổi QT 4 — Agency trình kế hoạch ops + xử lý tình huống. Client đưa change scenarios.',
+   tasks:[
+     {n:'NTr',t:'cl',items:[
+       {c:'o',txt:'Soạn 2–3 change scenarios giả định có lý do + số liệu cụ thể cho Buổi QT 4'},
+       {c:'d',txt:'Review + phê duyệt Ops Pack Agency trước 21/5. Chuẩn bị phần bảo vệ vai Client.'},
+     ]},
+     {n:'Sương',t:'ag',items:[
+       {c:'o',txt:'Hoàn thiện Ops Pack cùng Trần Thư — nháp 19/5, final 21/5'},
+       {c:'d',txt:'Dẫn dắt Buổi QT 4. Xử lý change scenarios từ Client trong buổi.'},
+     ]},
+     {n:'Tuyết Anh',t:'ag',items:[
+       {c:'s',txt:'Hỗ trợ format báo cáo cuối kỳ · Chuẩn bị trả lời câu hỏi về creative direction'},
+     ]},
+     {n:'Thảo Uyên',t:'ag',items:[
+       {c:'o',txt:'Bắt đầu compile báo cáo Agency 11 mục — tổng hợp output tất cả domain leads'},
+       {c:'o',txt:'Closure Checklist + Lessons Learned template (feed vào Ops Pack)'},
+     ]},
+     {n:'Trần Thư',t:'ag',items:[
+       {c:'o',txt:'Finalize Run Sheet kế hoạch ops — cùng Sương tổng hợp Ops Pack'},
+       {c:'o',txt:'Ghi biên bản Buổi QT 4. Update tracking sheet lần cuối.'},
+     ]},
+     {n:'Ming Lam',t:'bt',items:[
+       {c:'s',txt:'Phần vendor trong Ops Pack · Chuẩn bị trả lời câu hỏi về budget/vendor'},
+     ]},
+     {n:'Minh Phương',t:'cl',items:[
+       {c:'o',txt:'Finalize Change Control Process + Change Log mẫu — nháp 19/5'},
+       {c:'o',txt:'Cập nhật Risk Response sau Mental Simulation + Buổi QT 3'},
+       {c:'o',txt:'Hồ sơ Client Charity: finalize đủ 4 sản phẩm (Brief + Tiêu chí + Phiếu nhận xét 4 buổi + Đánh giá)'},
+     ]},
+   ]
+  },
+  {w:'23/5–trước 20/6',ph:'Hoàn thiện báo cáo · Chuẩn bị phản biện GV',t:'fr',
+   soft:'10/6: Toàn bộ báo cáo nháp hoàn chỉnh. Luyện bảo vệ lần 1.',
+   hard:'Nộp trước 20/6 · GV ấn định ngày phản biện sau đó',
+   tasks:[
+     {n:'NTr',t:'cl',items:[
+       {c:'d',txt:'Chủ trì review báo cáo tổng · Phân công phần bảo vệ từng người · Tổng duyệt'},
+     ]},
+     {n:'Sương',t:'ag',items:[
+       {c:'d',txt:'Duyệt báo cáo Agency final — có thể giải thích mọi quyết định. Lead luyện bảo vệ Agency.'},
+     ]},
+     {n:'Tuyết Anh',t:'ag',items:[
+       {c:'o',txt:'Finalize slide bảo vệ — tối đa 12 slides, súc tích, visual nhất quán'},
+     ]},
+     {n:'Thảo Uyên',t:'ag',items:[
+       {c:'o',txt:'Finalize báo cáo Agency 11 mục: đủ sections · liên kết logic · format đồng nhất · mục lục · đánh số trang'},
+     ]},
+     {n:'Trần Thư',t:'ag',items:[
+       {c:'s',txt:'Hỗ trợ finalize · Chuẩn bị trả lời về RACI, ops plan, run sheet'},
+     ]},
+     {n:'Ming Lam',t:'bt',items:[
+       {c:'s',txt:'Chuẩn bị trả lời về budget từng dòng và tiêu chí chọn vendor'},
+     ]},
+     {n:'Minh Phương',t:'cl',items:[
+       {c:'o',txt:'Finalize hồ sơ Client Charity đủ 4 sản phẩm · Chuẩn bị bảo vệ vai Client'},
+     ]},
+   ]
+  },
+];
+
+const delivs={
+  agency:[
+    {id:'A1',n:'Bộ câu hỏi khai thác 7 domain (doc chung)',sg:'2/4',hd:'3/4',ow:'Tất cả → Sương tổng hợp',rv:'Sương',wg:'Cả nhóm',st:'todo'},
+    {id:'A2',n:'Biên bản Buổi QT 1 + Action list',sg:'3/4',hd:'3/4',ow:'Trần Thư',rv:'Sương',wg:'Ops',st:'todo'},
+    {id:'A3',n:'Project Charter (8 mục, có giải thích "tại sao" mỗi quyết định)',sg:'12/4',hd:'17/4',ow:'Sương',rv:'NTr',wg:'PM',st:'todo'},
+    {id:'A4',n:'Scope Statement (in-scope / out-of-scope / deliverables + acceptance criteria / change principle)',sg:'12/4',hd:'17/4',ow:'Thảo Uyên',rv:'Sương',wg:'Planning',st:'todo'},
+    {id:'A5',n:'Danh mục Deliverables (gắn acceptance criteria đo được)',sg:'12/4',hd:'17/4',ow:'Thảo Uyên',rv:'Sương',wg:'Planning',st:'todo'},
+    {id:'A6',n:'WBS mã hóa (≥25 WP, Level 1–3, tích hợp input tất cả domain)',sg:'8/5',hd:'15/5',ow:'Thảo Uyên',rv:'Sương',wg:'Planning',st:'todo'},
+    {id:'A7',n:'OBS (cơ cấu tổ chức Agency, map với WBS Level 2)',sg:'8/5',hd:'15/5',ow:'Thảo Uyên',rv:'Sương',wg:'Planning',st:'todo'},
+    {id:'A8',n:'RACI Matrix (15–25 WP, đúng 1 Accountable mỗi WP, trace về OBS)',sg:'8/5',hd:'15/5',ow:'Trần Thư',rv:'Sương',wg:'Ops',st:'todo'},
+    {id:'A9',n:'Gantt Chart (milestones + dependencies + critical path rõ ràng)',sg:'8/5',hd:'15/5',ow:'Thảo Uyên',rv:'Sương',wg:'Planning',st:'todo'},
+    {id:'A10',n:'Budget bottom-up (từng line item theo WBS, giá có nguồn tham khảo)',sg:'8/5',hd:'15/5',ow:'Ming Lam',rv:'Sương',wg:'Finance',st:'todo'},
+    {id:'A11',n:'Procurement / Vendor Plan (make-or-buy + tiêu chí chọn + lịch thanh toán)',sg:'8/5',hd:'15/5',ow:'Ming Lam',rv:'Sương',wg:'Finance',st:'todo'},
+    {id:'A12',n:'Risk Register (≥15 risks thực tế, 8 cột đầy đủ)',sg:'8/5',hd:'15/5',ow:'Minh Phương',rv:'Sương',wg:'Risk',st:'todo'},
+    {id:'A13',n:'Ops Pack (run sheet rút gọn + readiness checklist + contingency)',sg:'19/5',hd:'22/5',ow:'Sương + Trần Thư',rv:'NTr',wg:'PM+Ops',st:'todo'},
+    {id:'A14',n:'Change Control Process + Change Log mẫu',sg:'19/5',hd:'22/5',ow:'Minh Phương',rv:'Sương',wg:'Risk',st:'todo'},
+    {id:'A15',n:'Risk Response cập nhật (sau Mental Simulation + Buổi QT 3)',sg:'19/5',hd:'22/5',ow:'Minh Phương',rv:'Sương',wg:'Risk',st:'todo'},
+    {id:'A16',n:'Báo cáo Agency cuối kỳ (11 mục, liên kết, format nhất quán, mục lục)',sg:'10/6',hd:'Trước 20/6',ow:'Thảo Uyên compile',rv:'Sương → NTr',wg:'Tất cả',st:'todo'},
+  ],
+  client:[
+    {id:'C1',n:'Client Brief Charity v1 (ít nhất 4/6 mục)',sg:'2/4',hd:'3/4',ow:'Minh Phương + NTr',rv:'NTr',wg:'Client',st:'draft'},
+    {id:'C2',n:'Rubric đánh giá agency (5 tiêu chí, thang điểm rõ)',sg:'12/4',hd:'17/4',ow:'Minh Phương',rv:'NTr',wg:'Client',st:'todo'},
+    {id:'C3',n:'Client Brief Charity hoàn chỉnh (đủ 6 mục, KPI đo được cụ thể)',sg:'8/5',hd:'15/5',ow:'Minh Phương',rv:'NTr',wg:'Client',st:'todo'},
+    {id:'C4',n:'Phiếu nhận xét agency giữa kỳ (rubric + dẫn chứng cụ thể)',sg:'8/5',hd:'15/5',ow:'Minh Phương',rv:'NTr',wg:'Client',st:'todo'},
+    {id:'C5',n:'2–3 tình huống thay đổi giả định cho Buổi QT 4 (có lý do + số liệu)',sg:'19/5',hd:'22/5',ow:'NTr',rv:'NTr',wg:'Client',st:'todo'},
+    {id:'C6',n:'Hồ sơ Client Charity cuối kỳ (Brief + Tiêu chí + 4 Phiếu nhận xét + Đánh giá cuối)',sg:'10/6',hd:'Trước 20/6',ow:'Minh Phương + NTr',rv:'NTr',wg:'Client',st:'todo'},
+    {id:'C7',n:'Phiếu đánh giá cuối kỳ agency đối tác (dựa rubric, có dẫn chứng)',sg:'10/6',hd:'Trước 20/6',ow:'Minh Phương',rv:'NTr',wg:'Client',st:'todo'},
+  ],
+  always:[
+    {id:'F1',n:'Biên bản mọi buổi họp quan trọng (meeting VINAMA + nội bộ)',sg:'Trong ngày',hd:'Liên tục',ow:'Trần Thư',rv:'Sương',wg:'Ops',st:'todo'},
+    {id:'F2',n:'Tracking action items (cập nhật sau mỗi meeting)',sg:'Trong ngày',hd:'Liên tục',ow:'Trần Thư',rv:'—',wg:'Ops',st:'todo'},
+  ]
+};
+
+// ── RENDER ──
+(function rendSched(){
+  const tm={study:'study',meet:'meet',cls:'n',warn:'u',free:'g',exam:'e'};
+  const lm={study:'📚 Học',meet:'⚡ Meeting',cls:'🔴 Buổi QT',warn:'📚 Học ⚠',free:'🟡 Tự học',exam:'📄 Nộp/Phản biện'};
+  document.getElementById('sched-body').innerHTML=schedule.map(s=>`
+    <tr>
+      <td style="font-weight:600;white-space:nowrap;color:var(--tx)">${s.d}</td>
+      <td><span class="tag ${tm[s.t]||'n'}">${lm[s.t]||s.t}</span></td>
+      <td>${s.c}</td>
+      <td style="font-size:12px;color:var(--tx2)">${s.p}</td>
+      <td style="font-size:12px">${s.s==='—'?`<span style="color:var(--tx3)">—</span>`:`<span style="color:var(--gn);font-size:11.5px">${s.s}</span>`}</td>
+    </tr>`).join('');
+})();
+
+(function rendOrg(){
+  document.getElementById('org-grid').innerHTML=orgData.map(o=>`
+    <div class="org-card">
+      <div class="org-role">${o.role}</div>
+      <div class="org-name ${o.cls}">${o.name}</div>
+      <div class="org-desc">${o.tagline}</div>
+      <ul class="org-owns">${o.owns.map(i=>`<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+})();
+
+(function rendMembers(){
+  document.getElementById('members-grid').innerHTML=members.map(m=>`
+    <div class="mc ${m.t}">
+      <div class="mh">
+        <div class="mh-top"><div>
+          <div class="mn2">${m.n}</div>
+          <div class="mr">${m.role}</div>
+        </div></div>
+        <div class="pb">
+          <div class="pba" style="width:${m.pA}%"></div>
+          <div class="pbc" style="width:${m.pC}%"></div>
+        </div>
+        <div class="pl">
+          <span class="pll" style="color:var(--ag)">🔵 ${m.pA}% Agency</span>
+          <span class="pll" style="color:var(--cl)">🟠 ${m.pC}% Client</span>
+        </div>
+      </div>
+      <div class="mb2">
+        <div class="tagline">${m.tagline}</div>
+        <div class="dt">Nhiệm vụ cụ thể</div>
+        <ul class="tl">${m.tasks.map(tk=>`
+          <li class="${tk.c}">
+            <span class="lbl">${tk.l}</span>
+            <span>${tk.txt}</span>
+          </li>`).join('')}</ul>
+        <div class="mn3">💡 ${m.note}</div>
+      </div>
+    </div>`).join('');
+})();
+
+(function rendTL(){
+  const con=document.getElementById('tl-con');
+  con.innerHTML=weeks.map((w,i)=>`
+    <div class="wr ${w.t}">
+      <div class="wrh" onclick="tw(${i})">
+        <div class="wl">${w.w}</div>
+        <div class="wp">${w.ph}</div>
+        <div class="wa" id="wa${i}">▶</div>
+      </div>
+      <div class="wb" id="wb${i}">
+        <div class="sdl"><div class="lb">Soft deadline nội bộ (D-5)</div><div style="font-size:12.5px;color:var(--tx)">${w.soft}</div></div>
+        <div class="wg">${w.tasks.map(p=>`
+          <div class="pc2 ${p.t}">
+            <div class="pcn">${p.n}</div>
+            ${p.items.map(it=>`<div class="pti ${it.c}">${it.txt}</div>`).join('')}
+          </div>`).join('')}
+        </div>
+        <div class="hdl"><div class="lb">Hard deadline</div><div style="font-size:12.5px;color:var(--tx)">${w.hard}</div></div>
+      </div>
+    </div>`).join('');
+  tw(0);tw(1);
+})();
+
+function tw(i){
+  const b=document.getElementById('wb'+i),a=document.getElementById('wa'+i);
+  b.classList.toggle('on');a.classList.toggle('on');
+  a.textContent=b.classList.contains('on')?'▼':'▶';
+}
+
+(function rendDL(){
+  function grp(t,items,cls){
+    const isU=d=>['3/4','2/4'].some(x=>d.hd.includes(x));
+    return`<div class="dlg ${cls}">${t}</div>
+    <table class="tbl" style="margin-bottom:24px">
+      <thead><tr><th>#</th><th>Deliverable</th><th>WG / Domain</th><th>Owner</th><th>Review</th><th>Soft DL</th><th>Hard DL</th><th>Trạng thái</th></tr></thead>
+      <tbody>${items.map(d=>`<tr>
+        <td style="font-family:var(--fm);font-size:11px;color:var(--tx3)">${d.id}</td>
+        <td style="color:var(--tx)">${d.n}</td>
+        <td><span class="wgp ${cls==='fo'?'f':cls}">${d.wg}</span></td>
+        <td style="font-size:12px">${d.ow}</td>
+        <td style="font-size:12px">${d.rv}</td>
+        <td><span class="sdv">${d.sg}</span></td>
+        <td><span class="hdv ${isU(d)?'u':''}">${d.hd}</span></td>
+        <td><span class="st2 ${d.st==='draft'?'df':d.st==='done'?'dn':'td'}">${d.st==='draft'?'📝 Draft':d.st==='done'?'✅ Xong':'⬜ Chưa'}</span></td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  }
+  document.getElementById('dl-con').innerHTML=
+    grp('🔵 Agency VINAMA — Hồ sơ quản trị',delivs.agency,'ag')+
+    grp('🟠 Client Charity Music Night',delivs.client,'cl')+
+    grp('🔄 Tracking liên tục',delivs.always,'fo');
+})();
+</script>
+</body>
+</html>
